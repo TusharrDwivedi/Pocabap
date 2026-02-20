@@ -1,0 +1,66 @@
+<mvc:View
+  controllerName="project1.controller.App"
+  displayBlock="true"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:tnt="sap.tnt"
+  xmlns:f="sap.f">
+
+  <tnt:ToolPage id="toolPage"  sideExpanded="false" class="tightShell">
+
+    <!-- HEADER -->
+    <tnt:header>
+      <tnt:ToolHeader id="appToolHeader">
+        <Button
+          id="btnShellBack"
+          type="Transparent"
+          icon="sap-icon://nav-back"
+          tooltip="Back"
+          press=".onNavBack" />
+
+        <Button
+          id="btnToggleSideNav1"
+          type="Transparent"
+          icon="sap-icon://menu2"
+          tooltip="Toggle navigation"
+          press=".onToggleSideNav" />
+
+        <ToolbarSpacer id="_IDGenToolbarSpacer" />
+
+        <Button
+          id="themeSwitchBtn"
+          type="Default"
+          icon="sap-icon://dark-mode"
+          tooltip="Switch theme"
+          press=".onToggleTheme" />
+      </tnt:ToolHeader>
+    </tnt:header>
+
+    <!-- SIDE NAVIGATION (flat list: no 'Buyer' group) -->
+    <tnt:sideContent>
+      <tnt:SideNavigation
+        id="sideNavigation"
+        expanded="true"
+        selectedKey="products"
+        itemSelect=".onSideItemSelect">
+
+        <tnt:NavigationList id="_IDGenNavigationList2">
+          <tnt:NavigationListItem id="_IDGenNavigationListItem7" text="Products"  key="products" icon="sap-icon://product"/>
+          <tnt:NavigationListItem id="_IDGenNavigationListItem8" text="My Orders" key="orders"   icon="sap-icon://sales-order"/>
+          <tnt:NavigationListItem id="_IDGenNavigationListItem9" text="Cart"      key="cart"     icon="sap-icon://cart-3"/>
+          <tnt:NavigationListItem id="_IDGenNavigationListItem10" text="Returns"   key="returns"  icon="sap-icon://undo"/>
+            <tnt:NavigationListItem id="_IDGenNavigationListItem" text="Goods Issue" key="goodsissue" icon="sap-icon://outbound-delivery"/>
+        </tnt:NavigationList>
+
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+
+    <!-- MAIN CONTENT -->
+    <tnt:mainContents>
+
+      <App id="app" />
+    
+    </tnt:mainContents>
+
+  </tnt:ToolPage>
+</mvc:View>

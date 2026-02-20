@@ -1,0 +1,51 @@
+
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Dialog id="poCreateDlg"
+          title="Create Purchase Order"
+          stretch="false"                          
+          contentWidth="28rem"                    
+          resizable="true"                        
+          class="sapUiResponsiveContentPadding">   <!-- lighter padding than sapUiContentPadding -->
+
+    <VBox id="_IDGenVBox" renderType="Bare" class="sapUiTinyMargin"> <!-- was sapUiSmallMargin -->
+
+      <!-- Product facts (copied from table) -->
+      <Toolbar id="_IDGenToolbar" design="Info" class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+        <Title id="_IDGenTitle3" text="Product" level="H6"/>
+      </Toolbar>
+      <Label id="_IDGenLabel3" text="Product Name"/>
+      <Input id="_IDGenInput1" value="{dlg>/product_name}" editable="false" />
+      <Label id="_IDGenLabel7" text="UoM"/>
+      <Input id="_IDGenInput10" value="{dlg>/uom}" editable="false" />
+      <Label id="_IDGenLabel8" text="Currency"/>
+      <Input id="_IDGenInput11" value="{dlg>/currency}" editable="false" />
+
+      <!-- Pricing -->
+      <Toolbar id="_IDGenToolbar3" design="Transparent" class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+        <Title id="_IDGenTitle4" text="Pricing" level="H6"/>
+      </Toolbar>
+      <Label id="_IDGenLabel9" text="Unit Price"/>
+      <Input id="_IDGenInput12" value="{dlg>/unit_price}" editable="false" />
+
+      <Label id="_IDGenLabel10" text="Quantity"/>
+      <Input id="_IDGenInput13" value="{dlg>/qty}"
+             type="Number"
+             valueLiveUpdate="true"
+             liveChange=".onDlgQtyChange"
+             placeholder="Enter quantity" />
+
+      <Label id="_IDGenLabel11" text="Amount (auto)"/>
+      <Input id="_IDGenInput14" value="{dlg>/amount}" editable="false" />
+    </VBox>
+
+    <beginButton>
+      <Button id="_IDGenButton4" text="Create" type="Emphasized" press=".onDlgCreate"/>
+    </beginButton>
+    <endButton>
+      <Button id="_IDGenButton7" text="Cancel" press=".onDlgCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

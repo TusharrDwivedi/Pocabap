@@ -1,0 +1,116 @@
+<mvc:View
+  controllerName="project1.controller.GoodsIssue"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+  xmlns:smartTable="sap.ui.comp.smarttable"
+  xmlns:core="sap.ui.core">
+
+  <Page id="giPage" title="Goods Issue">
+    <customHeader>
+      <Toolbar id="_IDGenToolbar2">
+        <Title id="_IDGenTitle12" text="Goods Issue"/>
+        <ToolbarSpacer id="_IDGenToolbarSpacer6"/>
+        <Button id="_IDGenButton" text="Import GI (CSV)" icon="sap-icon://upload" type="Emphasized" press=".onOpenImport"/>
+      </Toolbar>
+    </customHeader>
+
+    <content>
+      <VBox id="_IDGenVBox16" width="100%" renderType="Bare">
+
+        <!-- Smart Filter Bar on Header entity -->
+        <smartFilterBar:SmartFilterBar
+          id="sfbGI"
+          entitySet="GoodsIssues"
+          useToolbar="true"
+          enableBasicSearch="true"
+          persistencyKey="SFB_GI"/>
+
+        <!-- Header SmartTable -->
+        <smartTable:SmartTable
+          id="stGIHead"
+          entitySet="GoodsIssues"
+          smartFilterId="sfbGI"
+          tableType="ResponsiveTable"
+          header="Goods Issues"
+          useVariantManagement="true"
+          useTablePersonalisation="true"
+          initiallyVisibleFields="GiUUID,PoUUID,posting_date,warehouse,status,created_by,created_at"
+          demandPopin="true"
+          enableAutoBinding="true">
+          <Table
+            id="tblGIHead"
+            mode="SingleSelectMaster"
+            growing="true"
+            itemPress=".onHeadItemPress"
+            selectionChange=".onHeadSelectionChange">
+            <columns>
+              <Column id="_IDGenColumn1"><Text id="_IDGenText8" text="GI UUID"/></Column>
+              <Column id="_IDGenColumn2"><Text id="_IDGenText9" text="PO UUID"/></Column>
+              <Column id="_IDGenColumn3"><Text id="_IDGenText10" text="Posting Date"/></Column>
+              <Column id="_IDGenColumn4"><Text id="_IDGenText11" text="Warehouse"/></Column>
+              <Column id="_IDGenColumn11"><Text id="_IDGenText13" text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem id="_IDGenColumnListItem" type="Active" press=".onHeadItemPress">
+                <cells>
+                  <ObjectIdentifier id="_IDGenObjectIdentifier" title="{GiUUID}"/>
+                  <Text id="_IDGenText26" text="{PoUUID}"/>
+                  <!-- Edm.DateTime -> UI5 Date: adjust if needed based on your model -->
+                  <Text id="_IDGenText27" text="{path:'posting_date', type:'sap.ui.model.type.Date', formatOptions:{pattern:'yyyy-MM-dd'}}"/>
+                  <Text id="_IDGenText28" text="{warehouse}"/>
+                  <ObjectStatus id="_IDGenObjectStatus2" text="{status}" state="Success"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </smartTable:SmartTable>
+
+        <Toolbar id="_IDGenToolbar5" style="Clear">
+          <Title id="_IDGenTitle13" text="Items of selected Goods Issue"/>
+        </Toolbar>
+
+        <!-- Items SmartTable -->
+        <smartTable:SmartTable
+          id="stGIItems"
+          entitySet="GoodsIssueItems"
+          smartFilterId="sfbGI"
+          tableType="ResponsiveTable"
+          header="Goods Issue Items"
+          useVariantManagement="true"
+          useTablePersonalisation="true"
+          initiallyVisibleFields="ItemUUID,GiUUID,product_id,qty_issued,uom,batch,serial,status"
+          enableAutoBinding="false"
+          beforeRebindTable=".onBeforeRebindItems">
+          <Table id="tblGIItems" growing="true" mode="None">
+            <columns>
+              <Column id="_IDGenColumn12"><Text id="_IDGenText29" text="Item UUID"/></Column>
+              <Column id="_IDGenColumn13"><Text id="_IDGenText30" text="GI UUID"/></Column>
+              <Column id="_IDGenColumn14"><Text id="_IDGenText31" text="Product"/></Column>
+              <Column id="_IDGenColumn15" hAlign="End"><Text id="_IDGenText32" text="Qty"/></Column>
+              <Column id="_IDGenColumn16"><Text id="_IDGenText33" text="UoM"/></Column>
+              <Column id="_IDGenColumn31"><Text id="_IDGenText34" text="Batch"/></Column>
+              <Column id="_IDGenColumn32"><Text id="_IDGenText44" text="Serial"/></Column>
+              <Column id="_IDGenColumn33"><Text id="_IDGenText45" text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem id="_IDGenColumnListItem2">
+                <cells>
+                  <Text id="_IDGenText72" text="{ItemUUID}"/>
+                  <Text id="_IDGenText73" text="{GiUUID}"/>
+                  <Text id="_IDGenText74" text="{product_id}"/>
+                  <ObjectNumber id="_IDGenObjectNumber10" number="{qty_issued}" unit="{uom}"/>
+                  <Text id="_IDGenText75" text="{uom}"/>
+                  <Text id="_IDGenText76" text="{batch}"/>
+                  <Text id="_IDGenText77" text="{serial}"/>
+                  <ObjectStatus id="_IDGenObjectStatus3" text="{status}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </smartTable:SmartTable>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

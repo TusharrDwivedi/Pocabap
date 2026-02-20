@@ -1,0 +1,36 @@
+<m:Dialog
+  id="retQtyDialog"
+  xmlns="sap.m"
+  xmlns:m="sap.m"
+  title="Return Quantity"
+  contentWidth="350px"
+  stretchOnPhone="true"
+  class="sapUiContentPadding">
+
+  <m:VBox id="_IDGenVBox14" width="100%" class="sapUiSmallMargin">
+    <m:Text id="_IDGenText36"
+      text="{= 'Available: ' + ${returnEdit>/maxQty} + ' ' + ${returnEdit>/uom} }"
+      class="sapUiTinyMarginBottom"/>
+
+    <m:HBox id="_IDGenHBox10" class="sapUiTinyMarginTop">
+      <m:Label id="_IDGenLabel22" text="Quantity to return" width="10rem" labelFor="retQtyInput"/>
+      <m:Input
+        id="retQtyInput"
+        width="10rem"
+        value="{returnEdit>/qty}"
+        type="Number"
+        description="{returnEdit>/uom}"
+        valueState="{returnEdit>/valueState}"
+        valueStateText="{returnEdit>/valueStateText}"
+        liveChange=".onReturnQtyLiveChange"/>
+    </m:HBox>
+  </m:VBox>
+
+  <!-- One control per slot (just like your Edit Item fragment) -->
+  <beginButton>
+    <m:Button id="_IDGenButton20" text="OK" type="Emphasized" press=".onReturnQtyOK"/>
+  </beginButton>
+  <endButton>
+    <m:Button id="_IDGenButton21" text="Cancel" press=".onReturnQtyCancel"/>
+  </endButton>
+</m:Dialog>

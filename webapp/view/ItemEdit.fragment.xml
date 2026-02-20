@@ -1,0 +1,39 @@
+<m:Dialog id="_IDGenDialog1" xmlns="sap.m"
+          xmlns:m="sap.m"
+          title="Edit Item"
+          contentWidth="420px"
+          stretchOnPhone="true"
+          class="sapUiContentPadding">
+          
+  <m:VBox id="_IDGenVBox13" width="100%" class="sapUiSmallMargin">
+    <m:HBox id="_IDGenHBox6">
+      <m:Label id="_IDGenLabel18" text="Product" width="8rem"/>
+      <m:Text id="_IDGenText35" text="{editItem>/product_id}"/>
+    </m:HBox>
+
+    <m:HBox id="_IDGenHBox7" class="sapUiTinyMarginTop">
+      <m:Label id="_IDGenLabel19" text="Unit Price" width="8rem"/>
+      <m:ObjectNumber id="_IDGenObjectNumber6" number="{editItem>/unit_price}" unit="{editItem>/currency}"/>
+    </m:HBox>
+
+    <m:HBox id="_IDGenHBox8" class="sapUiTinyMarginTop">
+      <m:Label id="_IDGenLabel20" text="Quantity" width="8rem"/>
+      <m:Input id="_IDGenInput16" width="10rem"
+               value="{editItem>/qty}"
+               type="Number"
+               liveChange=".onItemQtyLiveChangeInDialog"/>
+    </m:HBox>
+
+    <m:HBox id="_IDGenHBox9" class="sapUiTinyMarginTop">
+      <m:Label id="_IDGenLabel21" text="Amount" width="8rem"/>
+      <m:ObjectNumber id="_IDGenObjectNumber7" number="{editItem>/amount}" unit="{editItem>/currency}"/>
+    </m:HBox>
+  </m:VBox>
+
+  <beginButton>
+    <m:Button id="_IDGenButton12" text="Save" type="Emphasized" press=".onItemEditSave"/>
+  </beginButton>
+  <endButton>
+    <m:Button id="_IDGenButton13" text="Cancel" press=".onItemEditCancel"/>
+  </endButton>
+</m:Dialog>

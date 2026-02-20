@@ -1,0 +1,69 @@
+<mvc:View
+  controllerName="project1.controller.OrderDetails"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:smartTable="sap.ui.comp.smarttable">
+
+  <f:DynamicPage id="dp" toggleHeaderOnTitleClick="true">
+    <f:title>
+      <f:DynamicPageTitle id="_IDGenDynamicPageTitle">
+        <f:heading>
+          <Title id="_IDGenTitle7" text="Order Details" level="H3"/>
+        </f:heading>
+
+        <!-- >>> Add these actions (right-aligned in the title bar) -->
+        <f:actions>
+          <!-- Expand to full screen -->
+          <Button id="btnExpand"
+                  type="Transparent"
+                  icon="sap-icon://full-screen"
+                  tooltip="Expand"
+                  press=".onExpandPress"/>
+
+          <!-- Close this column / back to Orders -->
+          <Button id="btnClose1"
+                  type="Transparent"
+                  icon="sap-icon://decline"
+                  tooltip="Close"
+                  press=".onClosePress"/>
+        </f:actions>
+        <!-- <<< -->
+      </f:DynamicPageTitle>
+    </f:title>
+
+    <f:header>
+      <f:DynamicPageHeader id="_IDGenDynamicPageHeader1" pinnable="true">
+        <HBox id="_IDGenHBox">
+          <items>
+            <VBox id="_IDGenVBox10" class="sapUiSmallMarginEnd">
+              <ObjectIdentifier id="_IDGenObjectIdentifier2" title="PO ID" text="{po_id}"/>
+              <ObjectStatus id="_IDGenObjectStatus1" title="Status" text="{status}"/>
+            </VBox>
+            <VBox id="_IDGenVBox11" class="sapUiSmallMarginEnd">
+              <ObjectAttribute id="_IDGenObjectAttribute" title="Date"
+                text="{ path: 'po_date',
+                        type: 'sap.ui.model.odata.type.DateTime',
+                        constraints: { displayFormat: 'Date' } }"/>
+              <ObjectNumber id="_IDGenObjectNumber2" number="{total_amount}" unit="{currency}" emphasized="true"/>
+            </VBox>
+          </items>
+        </HBox>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <f:content>
+      <VBox id="_IDGenVBox12" class="sapUiMediumMargin">
+        <smartTable:SmartTable
+          id="stItemsMid"
+          entitySet="PurchaseOrderItems"
+          tableBindingPath="toto_Items"
+          tableType="ResponsiveTable"
+          showRowCount="true"
+          enableAutoBinding="true"
+          initialise=".onItemsSmartTableInitialised"
+          initiallyVisibleFields="item_id,product_id,prod_name,category,brand,qty,uom,unit_price,amount,status"/>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

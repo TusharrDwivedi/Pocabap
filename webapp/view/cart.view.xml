@@ -1,0 +1,95 @@
+<mvc:View
+  controllerName="project1.controller.cart"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+  xmlns:smartTable="sap.ui.comp.smarttable"
+  class="sapUiSizeCompact">
+
+  <f:DynamicPage
+    id="cartPage"
+    toggleHeaderOnTitleClick="true"
+    showFooter="true"
+    headerExpanded="false"
+    preserveHeaderStateOnScroll="true"
+    class="tightPage"> <!-- we add subtle padding via CSS -->
+
+    <f:title>
+      <f:DynamicPageTitle id="_IDGenDynamicPageTitle3">
+        <f:heading>
+          <Title id="_IDGenTitle" text="Cart" level="H3"/>
+        </f:heading>
+      </f:DynamicPageTitle>
+    </f:title>
+
+    <!-- SmartFilterBar -->
+    <f:header>
+      <f:DynamicPageHeader id="_IDGenDynamicPageHeader">
+        <smartFilterBar:SmartFilterBar
+          id="sfbCart"
+          entitySet="CartItems"
+          enableBasicSearch="true"
+          persistencyKey="CART_SFB"
+          useToolbar="false"
+           /> 
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <!-- SmartTable -->
+    <f:content>
+      <!-- tiny top margin via CSS class -->
+      <VBox id="_IDGenVBox5" class="sapUiNoMargin cartGapTiny">
+        <smartTable:SmartTable
+          id="stCart"
+          entitySet="CartItems"
+          smartFilterId="sfbCart"
+          tableType="ResponsiveTable"
+          useTablePersonalisation="true"
+          enableAutoBinding="true"
+          showVariantManagement="true"
+          useVariantManagement="true"
+          showRowCount="true"
+          initialise=".onSmartTableInitialised"
+          beforeRebindTable=".onBeforeRebindTable"
+          editable="false"
+          ignoredFields="CartItemId,CreatedAt,CreatedBy"
+          initiallyVisibleFields="ProdName,ProductId,Uom,UnitPrice,Qty,Amount,Currency,Category,Brand">
+
+          <smartTable:customToolbar>
+            <OverflowToolbar id="_IDGenOverflowToolbar5" design="Transparent">
+              <Title id="_IDGenTitle11" text="{= 'Items (' + ${ui>/count} + ')' }" level="H5"/>
+              <ToolbarSpacer id="_IDGenToolbarSpacer5"/>
+
+              <Button id="btnClearCart"
+                      text="Clear Cart"
+                      icon="sap-icon://erase"
+                      type="Emphasized"
+                      press=".onClearCart"/>
+
+              <Button id="btnRemoveSelected"
+                      text="Remove Selected"
+                      icon="sap-icon://delete"
+                      type="Reject"
+                      press=".onDeleteSelected"
+                      enabled="{= ${ui>/selected} > 0 }"/>
+            </OverflowToolbar>
+          </smartTable:customToolbar>
+        </smartTable:SmartTable>
+      </VBox>
+    </f:content>
+
+    <f:footer>
+      <OverflowToolbar id="cartFooterToolbar" design="Transparent">
+        <ToolbarSpacer id="_IDGenToolbarSpacer3"/>
+        <Button id="btnCreateOrder1"
+                text="Create Order"
+                icon="sap-icon://cart"
+                type="Attention"
+                press=".onOrderSelected"
+                enabled="{= ${ui>/selected} > 0 }"/>
+      </OverflowToolbar>
+    </f:footer>
+
+  </f:DynamicPage>
+</mvc:View>

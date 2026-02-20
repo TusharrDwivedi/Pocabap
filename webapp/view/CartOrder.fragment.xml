@@ -1,0 +1,25 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="_IDGenDialog" title="Create Purchase Order">
+    <VBox id="_IDGenVBox7" class="sapUiSmallMargin">
+      <Label id="_IDGenLabel15" text="PO Number"/>
+      <Input id="_IDGenInput15" value="{dlg>/po_number}" width="20rem" />
+
+      <Label id="_IDGenLabel16" text="Currency"/>
+      <Select id="_IDGenSelect" width="12rem" selectedKey="{dlg>/currency}">
+        <items>
+          <core:Item id="_IDGenItem" key="INR" text="INR"/>
+          <core:Item id="_IDGenItem1" key="USD" text="USD"/>
+          <core:Item id="_IDGenItem2" key="EUR" text="EUR"/>
+          <!-- add more if needed -->
+        </items>
+      </Select>
+    </VBox>
+    <beginButton>
+      <Button id="_IDGenButton15" text="Create" type="Emphasized" press=".onCartOrderCreate"/>
+    </beginButton>
+    <endButton>
+      <Button id="_IDGenButton16" text="Cancel" press=".onCartOrderCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

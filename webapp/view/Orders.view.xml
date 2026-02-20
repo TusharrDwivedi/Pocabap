@@ -1,0 +1,103 @@
+<mvc:View
+  controllerName="project1.controller.Orders"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+  xmlns:smartTable="sap.ui.comp.smarttable"
+  xmlns:core="sap.ui.core">
+
+  <!-- Standalone DynamicPage -->
+ 
+<f:DynamicPage id="poPage">
+  <f:title>
+    <f:DynamicPageTitle id="dpPOTitle">
+      <f:heading>
+        <!-- ✅ default namespace is sap.m, so Title without prefix -->
+        <Title id="_IDGenTitle5" text="Purchase Orders" level="H3"/>
+      </f:heading>
+    </f:DynamicPageTitle>
+  </f:title>
+
+
+
+
+    <!-- SmartFilterBar in Header -->
+    <f:header>
+      <f:DynamicPageHeader id="dpPOHeader" pinnable="true">
+        <smartFilterBar:SmartFilterBar
+          id="sfbPO"
+          entitySet="PurchaseOrders"
+          useToolbar="true"
+          enableBasicSearch="true"
+          persistencyKey="PO_FilterBar"/>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <!-- Content: ONLY Header SmartTable now -->
+    <f:content>
+      <VBox id="_IDGenVBox4" class="sapUiSmallMargin">
+
+        <!-- HEADER SmartTable -->
+        <smartTable:SmartTable
+          id="stPO"
+          entitySet="PurchaseOrders"
+          smartFilterId="sfbPO"
+          tableType="ResponsiveTable"
+          useTablePersonalisation="true"
+          enableExport="true"
+          enableAutoBinding="true"
+          showVariantManagement="true"
+          useVariantManagement="true"
+          showRowCount="true"
+          header="Purchase Orders"
+          initiallyVisibleFields="po_id,po_date,currency,total_amount,status"
+          initialise=".onSmartTableInitialised"
+          beforeRebindTable=".onBeforeRebindPOs"
+          class="sapUiResponsiveContentPadding">
+
+          <!-- Header actions -->
+          <smartTable:customToolbar>
+            <OverflowToolbar id="_IDGenOverflowToolbar1">
+              <ToolbarSpacer id="_IDGenToolbarSpacer4"/>
+
+              <Button
+                id="btnEdit"
+                text="Edit"
+                icon="sap-icon://edit"
+                press=".onEdit"
+                enabled="{= ${ui>/selectedCount} === 1 }"/>
+
+              <Button
+                id="btnCancel"
+                text="Cancel"
+                icon="sap-icon://sys-cancel"
+                type="Reject"
+                press=".onCancel"
+                enabled="{= ${ui>/selectedCount} > 0 }"/>
+
+              <Button
+                id="btnReturn"
+                text="Return"
+                icon="sap-icon://undo"
+                press=".onReturn"
+                enabled="{= ${ui>/selectedCount} === 1 }"/>
+
+              <Button
+                id="btnGetInvoice"
+                text="Get Invoice"
+                icon="sap-icon://pdf-attachment"
+                press=".onGetInvoice"
+                enabled="{= ${ui>/selectedCount} === 1 }"/>
+            </OverflowToolbar>
+          </smartTable:customToolbar>
+        </smartTable:SmartTable>
+
+
+        <Text id="_IDGenText12"
+          text="Tip: Tap the chevron on a row to view its items. Select rows to enable Edit/Cancel toolbar actions."
+          class="sapUiTinyMarginTop"/>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

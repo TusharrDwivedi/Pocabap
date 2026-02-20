@@ -1,0 +1,92 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+  <Dialog id="dlgEditPO" title="Edit Purchase Order"
+          stretch="false"
+          contentWidth="50rem"
+          contentHeight="60%"
+          resizable="true"
+          draggable="true"
+          class="sapUiResponsiveContentPadding">
+
+    <content>
+      <VBox id="_IDGenVBox6" class="sapUiSmallMargin">
+
+        <!-- Header (readonly) -->
+        <f:SimpleForm id="_IDGenSimpleForm" editable="false" layout="ResponsiveGridLayout" width="100%">
+          <Label id="_IDGenLabel2" text="PO Date"/>
+          <Text id="_IDGenText14"  text="{edit>/header/po_date}"/>
+
+          <Label id="_IDGenLabel12" text="Currency"/>
+          <Text id="_IDGenText15"  text="{edit>/header/currency}"/>
+
+          <Label id="_IDGenLabel13" text="Total Amount"/>
+          <Text id="_IDGenText16"  text="{ path: 'edit>/header/total_amount', formatter: '.fmtDec2' }"/>
+
+          <Label id="_IDGenLabel14" text="Status"/>
+          <Text id="_IDGenText17"  text="{edit>/header/status}"/>
+        </f:SimpleForm>
+
+        <!-- Items table inside dialog -->
+        <Table id="tblEditItems" class="sapUiTinyMarginTop" inset="false" width="100%"
+               items="{edit>/items}">
+
+          <columns>
+            <!-- 🔹 NEW: Show Product (name) instead of GUID -->
+            <Column id="_IDGenColumn5" width="16rem"><Text id="_IDGenText18" text="Product"/></Column>
+            <!-- 🔹 NEW: Show Category -->
+            <Column id="_IDGenColumn6" width="10rem"><Text id="_IDGenText19" text="Category"/></Column>
+            <!-- 🔹 NEW: Show Brand -->
+            <Column id="_IDGenColumn7" width="10rem"><Text id="_IDGenText20" text="Brand"/></Column>
+
+            <Column id="_IDGenColumn8" width="6rem"><Text id="_IDGenText21" text="UoM"/></Column>
+            <Column id="_IDGenColumn9" hAlign="End" width="8rem"><Text id="_IDGenText22" text="Unit Price"/></Column>
+            <Column id="_IDGenColumn10" hAlign="End" width="8rem"><Text id="_IDGenText23" text="Quantity"/></Column>
+            <Column id="_IDGenColumn17" hAlign="End" width="10rem"><Text id="_IDGenText24" text="Amount (auto)"/></Column>
+            <Column id="_IDGenColumn18" width="8rem"><Text id="_IDGenText25" text="Status"/></Column>
+          </columns>
+
+          <items>
+            <ColumnListItem id="_IDGenColumnListItem1">
+              <!-- Product -->
+              <Text id="_IDGenText37" text="{edit>prod_name}"/>        <!-- ← was product_id -->
+
+              <!-- Category -->
+              <Text id="_IDGenText40" text="{edit>category}"/>
+
+              <!-- Brand -->
+              <Text id="_IDGenText41" text="{edit>brand}"/>
+
+              <!-- UoM -->
+              <Text id="_IDGenText42" text="{edit>uom}"/>
+
+              <!-- Unit Price -->
+              <ObjectNumber id="_IDGenObjectNumber" number="{ path: 'edit>unit_price', formatter: '.fmtDec2' }"
+                            unit="{edit>currency}"/>
+
+              <!-- Editable Quantity -->
+              <Input id="_IDGenInput" type="Number"
+                     valueLiveUpdate="true"
+                     liveChange=".onQtyLiveChange"
+                     width="6rem"
+                     value="{ path: 'edit>qty', type: 'sap.ui.model.type.Float' }"/>
+
+              <!-- Auto Amount -->
+              <ObjectNumber id="_IDGenObjectNumber1" number="{ path: 'edit>amount', formatter: '.fmtDec2' }"
+                            unit="{edit>currency}"/>
+
+              <!-- Status -->
+              <Text id="_IDGenText43" text="{edit>status}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+
+      </VBox>
+    </content>
+
+    <beginButton>
+      <Button id="_IDGenButton3" text="Save" type="Emphasized" press=".onSaveEdit"/>
+    </beginButton>
+    <endButton>
+      <Button id="_IDGenButton18" text="Close" press=".onCloseEdit"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

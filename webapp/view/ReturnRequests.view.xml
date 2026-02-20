@@ -1,0 +1,75 @@
+<mvc:View
+  controllerName="project1.controller.ReturnRequests"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+  xmlns:smartTable="sap.ui.comp.smarttable">
+
+  <f:DynamicPage id="dpRet" toggleHeaderOnTitleClick="true">
+    <f:title>
+      <f:DynamicPageTitle id="_IDGenDynamicPageTitle2">
+        <f:heading>
+          <Title id="_IDGenTitle9" text="Return Requests" level="H3"/>
+        </f:heading>
+      </f:DynamicPageTitle>
+    </f:title>
+
+    <!-- Header: SmartFilterBar on ReturnItems -->
+    <f:header>
+      <f:DynamicPageHeader id="_IDGenDynamicPageHeader2" pinnable="true">
+        <smartFilterBar:SmartFilterBar
+          id="sfbReturn"
+          entitySet="ReturnItems"
+          useToolbar="true"
+          enableBasicSearch="true"
+          persistencyKey="RET_SFB"
+          considerSelectionVariants="true"/>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <!-- Content: SmartTable with UUIDs & audit fields hidden -->
+    <f:content>
+      <VBox id="_IDGenVBox8" class="sapUiMediumMargin">
+        <smartTable:SmartTable
+          id="stReturns"
+          entitySet="ReturnItems"
+          smartFilterId="sfbReturn"
+          tableType="ResponsiveTable"
+          useTablePersonalisation="true"
+          enableExport="true"
+          enableAutoBinding="true"
+          showVariantManagement="true"
+          useVariantManagement="true"
+          showRowCount="true"
+          header="Return Items"
+          initialise=".onSmartTableInitialised"
+          beforeRebindTable=".onBeforeRebindTable"
+          class="sapUiResponsiveContentPadding"
+
+         
+          ignoredFields="ReturnId,PoId,ItemId,CreatedAt,CreatedBy"
+
+      
+          initiallyVisibleFields="ProductId,Qty,Uom,UnitPrice,Amount,Currency,Status">
+
+          <smartTable:customToolbar>
+            <OverflowToolbar id="_IDGenOverflowToolbar2">
+              <Title id="_IDGenTitle10" text="Items marked for return" level="H5"/>
+              <ToolbarSpacer id="_IDGenToolbarSpacer8"/>
+              <Text id="_IDGenText38" text="{= 'Selected: ' + ${ui>/selectedCount} }" class="sapUiTinyMarginEnd"/>
+              <Button id="_IDGenButton17" text="Delete Selected"
+                      icon="sap-icon://delete"
+                      type="Reject"
+                      press=".onDeleteSelected"
+                      enabled="{= ${ui>/selectedCount} > 0 }"/>
+            </OverflowToolbar>
+          </smartTable:customToolbar>
+        </smartTable:SmartTable>
+
+        <Text id="_IDGenText39" text="Tip: Use the filter bar to narrow items."
+              class="sapUiTinyMarginTop"/>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

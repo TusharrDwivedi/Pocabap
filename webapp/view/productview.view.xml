@@ -1,0 +1,104 @@
+<mvc:View
+  controllerName="project1.controller.productview"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+  xmlns:smartTable="sap.ui.comp.smarttable"
+  xmlns:smartVar="sap.ui.comp.smartvariants"
+  xmlns:unified="sap.ui.unified"
+  xmlns:tnt="sap.tnt"
+  xmlns:core="sap.ui.core">
+
+  <!-- Standalone DynamicPage -->
+  
+<f:DynamicPage
+  id="page"
+  headerExpanded="true"
+  preserveHeaderStateOnScroll="true"
+  class="tightPage">
+
+  <!-- ✅ Correct: use the title aggregation -->
+  <f:title>
+    <f:DynamicPageTitle id="dpTitle">
+      <f:heading>
+        <Title id="_IDGenTitle6" text="Products" level="H3"/>
+      </f:heading>
+    </f:DynamicPageTitle>
+  </f:title>
+
+
+    <!-- SmartFilterBar in Header -->
+    <f:header>
+      <f:DynamicPageHeader
+        id="dpHeader"
+        pinnable="true"
+        class="sapUiNoContentPadding sapUiNoMarginBottom">
+        <smartFilterBar:SmartFilterBar
+          id="sfbProducts"
+          entitySet="ProductCatalog"
+          useToolbar="true"
+          enableBasicSearch="true"
+          basicSearchFieldName="Name"
+          persistencyKey="Product_FilterBar"/>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <!-- Content: SmartTable + custom toolbar -->
+    <f:content>
+      <!-- reduce VBox margins -->
+      <VBox id="_IDGenVBox3" class="sapUiTinyMargin">
+
+        <smartTable:SmartTable
+          id="ProductsTable"
+          entitySet="ProductCatalog"
+          smartFilterId="sfbProducts"
+          tableType="ResponsiveTable"
+          useTablePersonalisation="true"
+          enableAutoColumnWidth="true"
+          enableExport="true"
+          enableCopy="false"
+          enableAutoBinding="true"
+          showVariantManagement="true"
+          useVariantManagement="true"
+          showRowCount="true"
+          header="Product Catalog"
+          initiallyVisibleFields="ProductId,Name,Brand,Category,Price,Currency,Uom,Description,Specs,ImageUrl"
+          initialise=".onSmartTableInitialised"
+          beforeRebindTable=".onBeforeRebindProducts"
+          class="sapUiNoContentPadding"> <!-- remove responsive padding -->
+
+          <smartTable:customToolbar>
+          
+            <OverflowToolbar id="_IDGenOverflowToolbar" class="sapUiNoContentPadding sapUiTinyMarginTop">
+            <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+              <!-- CSV uploader + Upload -->
+              <unified:FileUploader
+                id="fileUploader"
+                width="320px"
+                tooltip="Select a CSV file to upload"
+                fileType="csv"
+                change=".onFileChange"/>
+              <Button id="_IDGenButton1" text="Upload CSV" icon="sap-icon://upload" press=".onUpload"/>
+
+              <Button
+                id="btnAddToCart"
+                text="Add to Cart"
+                icon="sap-icon://add-cart"
+                press=".onAddToCart"
+                enabled="{ui>/orderEnabled}" />
+
+              <ToolbarSeparator id="_IDGenToolbarSeparator"/>
+
+              <!-- Order opens dialog based on selected row(s) -->
+              <Button id="_IDGenButton8" text="Order" icon="sap-icon://cart" press=".onOrder" enabled="{ui>/orderEnabled}"/>
+
+              
+            </OverflowToolbar>
+          </smartTable:customToolbar>
+
+        </smartTable:SmartTable>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

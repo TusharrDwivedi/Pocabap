@@ -1,0 +1,78 @@
+<mvc:View
+  controllerName="project1.controller.OrderItemDetails"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:f="sap.f"
+  xmlns:m="sap.m">
+
+  <f:DynamicPage id="dpItem" showFooter="true" toggleHeaderOnTitleClick="true">
+    <f:title>
+      <f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+        <f:heading>
+          <m:Title id="_IDGenTitle8" text="Item: {/item_id}" level="H3"/>
+        </f:heading>
+
+        <!-- Right-side actions: Expand & Close -->
+        <f:actions>
+          <m:Button
+            id="btnItemExpand"
+            type="Transparent"
+            icon="sap-icon://full-screen"
+            tooltip="Expand"
+            press=".onExpandPress" />
+
+          <m:Button
+            id="btnItemClose"
+            type="Transparent"
+            icon="sap-icon://decline"
+            tooltip="Close"
+            press=".onClosePress" />
+        </f:actions>
+      </f:DynamicPageTitle>
+    </f:title>
+
+    <f:content>
+      <m:VBox id="_IDGenVBox9" class="sapUiMediumMargin">
+        <!-- Header attributes -->
+        <m:ObjectAttribute id="_IDGenObjectAttribute1" title="PO ID" text="{po_id}"/>
+        <m:ObjectAttribute id="_IDGenObjectAttribute2" title="Product ID" text="{product_id}"/>
+
+        <!-- Product descriptive fields -->
+        <m:ObjectAttribute id="_IDGenObjectAttribute4" title="Product Name" text="{prod_name}"/>
+        <m:ObjectAttribute id="_IDGenObjectAttribute5" title="Category"     text="{category}"/>
+        <m:ObjectAttribute id="_IDGenObjectAttribute6" title="Brand"        text="{brand}"/>
+
+        <!-- Quantities & prices -->
+        <m:HBox id="_IDGenHBox3" class="sapUiSmallMarginTop">
+          <m:Label id="_IDGenLabel" text="Quantity" width="8rem"/>
+          <m:ObjectNumber id="_IDGenObjectNumber3" number="{qty}"/>
+        </m:HBox>
+
+        <m:HBox id="_IDGenHBox4">
+          <m:Label id="_IDGenLabel1" text="Unit Price" width="8rem"/>
+          <m:ObjectNumber id="_IDGenObjectNumber4" number="{unit_price}" unit="{currency}"/>
+        </m:HBox>
+
+        <m:HBox id="_IDGenHBox5">
+          <m:Label id="_IDGenLabel17" text="Amount" width="8rem"/>
+          <m:ObjectNumber id="_IDGenObjectNumber5" number="{amount}" unit="{currency}"/>
+        </m:HBox>
+      </m:VBox>
+    </f:content>
+
+    <f:footer>
+      <m:OverflowToolbar id="_IDGenOverflowToolbar4">
+        <m:ToolbarSpacer id="_IDGenToolbarSpacer7"/>
+
+        <m:Button id="_IDGenButton14" text="Return" icon="sap-icon://undo" type="Transparent"
+                  press=".onItemReturn"/>
+
+        <m:Button id="btnEditItem" text="Edit" icon="sap-icon://edit" type="Emphasized"
+                  press=".onOpenItemEdit"/>
+
+        <m:Button id="_IDGenButton11" text="Cancel" icon="sap-icon://sys-cancel" type="Reject"
+                  press=".onItemDelete"/>
+      </m:OverflowToolbar>
+    </f:footer>
+
+  </f:DynamicPage>
+</mvc:View>

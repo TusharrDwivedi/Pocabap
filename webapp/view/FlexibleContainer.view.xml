@@ -1,0 +1,13 @@
+<mvc:View
+  controllerName="project1.controller.FlexibleContainer"
+  displayBlock="true"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f">
+
+  <Page id="flexPage"
+        showHeader="false"
+        enableScrolling="false"> <!-- FCL handles its own layout; no Page scrolling -->
+    <f:FlexibleColumnLayout id="fcl" layout="{fcl>/layout}"/>
+  </Page>
+</mvc:View>

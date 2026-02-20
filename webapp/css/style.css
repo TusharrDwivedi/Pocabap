@@ -1,0 +1,53 @@
+/* Tighten header/filter area */
+.tightPage .sapFDynamicPageHeader {
+  padding-bottom: 0;
+}
+.tightPage .sapUiCompFilterBar,
+.tightPage .sapUiCompFilterBar .sapUiCompFilterBarToolbar {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Slightly reduce content top padding below the header */
+.tightPage .sapFDynamicPageContent,
+.tightPage .sapFDynamicPageContentFitContainer {
+  padding-top: 0.25rem;
+}
+
+/* Remove the main content padding next to the side nav for this ToolPage only */
+.tightShell .sapTntToolPageMain,
+.tightShell .sapTntToolPageMainContent {
+  padding: 0 !important;
+}
+
+/* If your inner pages add global content padding, neutralize them in this shell */
+.tightShell .sapUiContentPadding,
+.tightShell .sapUiResponsiveContentPadding {
+  padding: 0 !important;
+}
+
+/* Optional: tighten DynamicPage content top padding */
+.tightShell .sapFDynamicPageContent,
+.tightShell .sapFDynamicPageContentFitContainer {
+  padding-top: 0.25rem;
+}
+
+
+
+
+
+/* Gentle, tiny padding for the DynamicPage content */
+.cartTight .sapFDynamicPageContent {
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+}
+
+/* Tiny gap between header and table */
+.cartGapTiny {
+  margin-top: 0.25rem !important;
+}
+
+/* (Optional) reduce DynamicPageHeader bottom padding just a bit */
+.sapFDynamicPageHeader {
+  padding-bottom: 0.25rem !important;
+}

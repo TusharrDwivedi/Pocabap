@@ -1,0 +1,120 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:l="sap.ui.layout"
+  xmlns:u="sap.ui.unified">
+
+  <Dialog id="dlgImportGI"
+          title="Import Goods Issue"
+          contentWidth="920px"
+          contentHeight="560px"
+          stretch="true">
+
+    <IconTabBar id="_IDGenIconTabBar" expandable="false">
+      <items>
+
+        <!-- ======= HEADER TAB ======= -->
+        <IconTabFilter id="_IDGenIconTabFilter" text="Header">
+          <VBox id="_IDGenVBox17" class="sapUiSmallMargin">
+
+            <!-- Browse for HEADER CSV -->
+            <HBox id="_IDGenHBox1" class="sapUiTinyMarginBottom">
+              <u:FileUploader id="fileGIHeader"
+                              uploadOnChange="false"
+                              useMultipart="false"
+                              sameFilenameAllowed="true"
+                              multiple="false"
+                              fileType="csv"
+                              mimeType="text/csv"
+                              placeholder="Choose Header file (.csv)"
+                              change=".onHeaderFileChange"/>
+              <Button id="_IDGenButton5" text="Clear Header" press=".onClearHeader" class="sapUiTinyMarginBegin"/>
+            </HBox>
+
+            <Toolbar id="_IDGenToolbar1" class="sapUiTinyMarginTop">
+              <Title id="_IDGenTitle14" text="Preview: Header Rows"/>
+            </Toolbar>
+            <Table id="_IDGenTable" items="{import>/headerRows}">
+              <columns>
+                <Column id="_IDGenColumn"><Text id="_IDGenText46" text="GiUUID"/></Column>
+                <Column id="_IDGenColumn19"><Text id="_IDGenText47" text="PoUUID"/></Column>
+                <Column id="_IDGenColumn20"><Text id="_IDGenText48" text="posting_date"/></Column>
+                <Column id="_IDGenColumn21"><Text id="_IDGenText49" text="warehouse"/></Column>
+                <Column id="_IDGenColumn22"><Text id="_IDGenText50" text="status"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem id="_IDGenColumnListItem3">
+                  <cells>
+                    <Text id="_IDGenText51" text="{import>GiUUID}"/>
+                    <Text id="_IDGenText52" text="{import>PoUUID}"/>
+                    <Text id="_IDGenText53" text="{import>posting_date}"/>
+                    <Text id="_IDGenText54" text="{import>warehouse}"/>
+                    <Text id="_IDGenText55" text="{import>status}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </VBox>
+        </IconTabFilter>
+
+        <!-- ======= ITEMS TAB ======= -->
+        <IconTabFilter id="_IDGenIconTabFilter1" text="Items">
+          <VBox id="_IDGenVBox18" class="sapUiSmallMargin">
+            <!-- Browse for ITEMS CSV -->
+            <HBox id="_IDGenHBox2" class="sapUiTinyMarginBottom">
+              <u:FileUploader id="fileGIItems"
+                              uploadOnChange="false"
+                              useMultipart="false"
+                              sameFilenameAllowed="true"
+                              multiple="false"
+                              fileType="csv"
+                              mimeType="text/csv"
+                              placeholder="Choose Items file (.csv)"
+                              change=".onItemsFileChange"/>
+              <Button id="_IDGenButton6" text="Clear Items" press=".onClearItems" class="sapUiTinyMarginBegin"/>
+            </HBox>
+
+            <Toolbar id="_IDGenToolbar4" class="sapUiTinyMarginTop">
+              <Title id="_IDGenTitle15" text="Preview: Item Rows"/>
+            </Toolbar>
+            <Table id="_IDGenTable1" items="{import>/itemRows}">
+              <columns>
+                <Column id="_IDGenColumn23"><Text id="_IDGenText56" text="ItemUUID"/></Column>
+                <Column id="_IDGenColumn24"><Text id="_IDGenText57" text="GiUUID"/></Column>
+                <Column id="_IDGenColumn25"><Text id="_IDGenText58" text="product_id"/></Column>
+                <Column id="_IDGenColumn26" hAlign="End"><Text id="_IDGenText59" text="qty_issued"/></Column>
+                <Column id="_IDGenColumn27"><Text id="_IDGenText60" text="uom"/></Column>
+                <Column id="_IDGenColumn28"><Text id="_IDGenText61" text="batch"/></Column>
+                <Column id="_IDGenColumn29"><Text id="_IDGenText62" text="serial"/></Column>
+                <Column id="_IDGenColumn30"><Text id="_IDGenText63" text="status"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem id="_IDGenColumnListItem4">
+                  <cells>
+                    <Text id="_IDGenText64" text="{import>ItemUUID}"/>
+                    <Text id="_IDGenText65" text="{import>GiUUID}"/>
+                    <Text id="_IDGenText66" text="{import>product_id}"/>
+                    <Text id="_IDGenText67" text="{import>qty_issued}"/>
+                    <Text id="_IDGenText68" text="{import>uom}"/>
+                    <Text id="_IDGenText69" text="{import>batch}"/>
+                    <Text id="_IDGenText70" text="{import>serial}"/>
+                    <Text id="_IDGenText71" text="{import>status}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </VBox>
+        </IconTabFilter>
+
+      </items>
+    </IconTabBar>
+
+    <beginButton>
+      <Button id="_IDGenButton9" text="Cancel" press=".onCancelImport"/>
+    </beginButton>
+    <endButton>
+      <Button id="_IDGenButton10" text="Import" type="Emphasized" press=".onFinalUpload"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

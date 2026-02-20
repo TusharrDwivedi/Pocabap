@@ -1,0 +1,245 @@
+{
+  "_version": "1.77.0",
+  "sap.app": {
+    "id": "project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.1",
+      "toolsId": "3dad13e5-5a9c-4e86-b1b4-7ec33cfb5940"
+    },
+    "dataSources": {
+      "ZVP_PRD_SB_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZVP_PRD_SB_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZVP_PRD_SB_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZVP_PRD_SB/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZVP_PRD_SB_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+
+    
+ "resourceRoots": {
+      "thirdparty": "project1/thirdparty/"
+    },
+
+    "dependencies": {
+      "minUI5Version": "1.139.4",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        
+       "sap.f": {},
+        "sap.uxap": {},
+        "sap.ui.unified": {}
+
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "project1.view",
+        "async": true,
+        "viewPath": "project1.view"
+        
+      },
+      "routes": [
+        {
+          "name": "Routeproductview",
+          "pattern": "",
+          "target": ["FlexibleContainer", "ProductsBegin"]
+        },
+        
+{
+  "name": "ProductDetails",
+  "pattern": "products/{ProductId}/:layout:",
+  "target": ["FlexibleContainer", "ProductsBegin", "ProductDetailsMid"]
+},
+
+          {
+         
+         "name": "Orders",
+          "pattern": "list",
+          "target": ["FlexibleContainer", "OrdersBegin"]
+
+        },
+        {
+          "name": "cart",
+          "pattern": "cart",
+          "target": [
+            "Targetcart"
+          ]
+        },
+         {
+          "name": "Returns",
+          "pattern": "returns",
+          "target": [
+            "ReturnRequests"
+          ]
+        },
+
+
+        {
+         
+  
+          "name": "OrderDetails",
+          "pattern": "orders/{poId}/:layout:",
+          "target": ["FlexibleContainer", "OrdersBegin", "OrderDetailsMid"]
+        
+
+        },
+        
+       {
+          "name": "OrderItemDetails",
+          "pattern": "orders/{poId}/items/{itemId}/:layout:",
+          "target": ["FlexibleContainer", "OrdersBegin", "OrderDetailsMid", "OrderItemEnd"]
+        },
+
+         {
+          "name": "GoodsIssue",
+          "pattern": "GoodsIssue",
+          "target": [
+            "TargetGoodsIssue"
+          ]
+        }
+
+        
+      ],
+      "targets": {
+        "Targetproductview": {
+          "id": "productview",
+          "name": "productview"
+        },
+        "ProductsBegin": {
+  "viewName": "productview",
+  "controlId": "fcl",
+  "controlAggregation": "beginColumnPages",
+  "parent": "FlexibleContainer",
+  "viewLevel": 1
+},
+"ProductDetailsMid": {
+  "viewName": "ProductDetail",
+  "controlId": "fcl",
+  "controlAggregation": "midColumnPages",
+  "parent": "FlexibleContainer",
+  "viewLevel": 2
+},
+         
+         "Targetcart": {
+          "id": "cart",
+          "name": "cart"
+        },
+        "ReturnRequests": {
+          "id": "ReturnRequests",
+          "name": "ReturnRequests"
+        },
+        
+         "FlexibleContainer": {
+          "id":"FlexibleContainer",
+          "viewName": "FlexibleContainer",
+          "viewLevel": 1
+        },
+        
+         "OrdersBegin": {
+          "viewName": "Orders",
+          "controlId": "fcl",
+          "controlAggregation": "beginColumnPages",
+          "parent": "FlexibleContainer",
+          "viewLevel": 2
+        },
+        
+         "OrderDetailsMid": {
+          "viewName": "OrderDetails",
+          "controlId": "fcl",
+          "controlAggregation": "midColumnPages",
+          "parent": "FlexibleContainer",
+          "viewLevel": 3
+        },
+        "OrderItemEnd": {
+          "viewName": "OrderItemDetails",
+          "controlId": "fcl",
+          "controlAggregation": "endColumnPages",
+          "parent": "FlexibleContainer",
+          "viewLevel": 4
+        },
+          "TargetGoodsIssue": {
+          "id": "GoodsIssue",
+          "name": "GoodsIssue"
+        }
+
+      }
+    },
+    "rootView": {
+      "viewName": "project1.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
